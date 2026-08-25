@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Create account · SoilCrop AI{% endblock %}
+{% block content %}<section class="auth-section"><div class="auth-card"><span class="eyebrow">Create your workspace</span><h1>Start making informed recommendations</h1><p>Your prediction records remain connected only to your account.</p>
+<form method="post" class="form-stack">{{ form.hidden_tag() }}
+{% for field in [form.name, form.email, form.password, form.confirm_password] %}<div class="field">{{ field.label }}{{ field(autocomplete="off") }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+{{ form.submit(class="button button-full") }}</form><p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></div></section>{% endblock %}
+

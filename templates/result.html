@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ prediction.crop }} recommendation · SoilCrop AI{% endblock %}
+{% block content %}<section class="section container narrow"><div class="result-hero"><div><span class="eyebrow">Primary recommendation</span><h1>{{ prediction.crop }}</h1><p>{{ profile.description }}</p></div><div class="score-ring"><strong>{{ '%.1f'|format(prediction.confidence) }}%</strong><span>model confidence</span></div></div>
+<div class="result-grid"><article class="panel"><h2>Top recommendations</h2>{% for item in prediction.alternatives %}<div class="rank-row"><span><b>{{ loop.index }}</b>{{ item.crop }}</span><strong>{{ '%.2f'|format(item.confidence) }}%</strong></div>{% endfor %}</article>
+<article class="panel"><h2>Supporting guidance</h2><h3>Suitable conditions</h3><p>{{ profile.soil }}</p><h3>Practical note</h3><p>{{ profile.advice }}</p></article></div>
+<div class="panel measurement-panel"><div class="panel-title"><h2>Submitted measurements</h2><a class="button button-small" href="{{ url_for('report', prediction_id=prediction.id) }}">Download PDF</a></div><div class="measurement-grid">
+{% for label, value in [('Nitrogen', prediction.nitrogen), ('Phosphorus', prediction.phosphorus), ('Potassium', prediction.potassium), ('Temperature', prediction.temperature), ('Humidity', prediction.humidity), ('Soil pH', prediction.ph), ('Rainfall', prediction.rainfall)] %}<div><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}</div></div>
+<div class="notice"><strong>Use responsibly.</strong> Confirm the recommendation through soil testing, field observation and qualified local agricultural guidance.</div></section>{% endblock %}
+

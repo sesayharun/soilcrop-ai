@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}SoilCrop AI · Smarter crop decisions{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">AI-assisted agriculture</span>
+      <h1>Turn soil conditions into a clearer crop decision.</h1>
+      <p class="hero-copy">Enter seven soil and environmental measurements to receive a data-driven crop recommendation, ranked alternatives and a downloadable report.</p>
+      <div class="button-row">
+        <a class="button" href="{{ url_for('predict') if current_user.is_authenticated else url_for('register') }}">Start an analysis</a>
+        <a class="button button-secondary" href="#how">How it works</a>
+      </div>
+      <p class="microcopy">Academic decision-support prototype. Verify results with field assessment and local agronomic advice.</p>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-top"><span>Recommendation preview</span><span class="status-dot">Model ready</span></div>
+      <div class="crop-visual">🌱</div>
+      <p class="label">Suggested crop</p><h2>Data meets the field</h2>
+      <div class="confidence"><span>Seven factors analysed</span><strong>N · P · K · Climate</strong></div>
+    </div>
+  </div>
+</section>
+<section id="how" class="section container">
+  <div class="section-heading"><span class="eyebrow">Simple workflow</span><h2>From measurements to useful evidence</h2></div>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="step">01</span><h3>Enter conditions</h3><p>Provide nitrogen, phosphorus, potassium, temperature, humidity, pH and rainfall.</p></article>
+    <article class="feature-card"><span class="step">02</span><h3>Analyse patterns</h3><p>The trained Random Forest compares the combined measurements with learned crop patterns.</p></article>
+    <article class="feature-card"><span class="step">03</span><h3>Review responsibly</h3><p>See the leading recommendation, top alternatives, confidence and supporting information.</p></article>
+  </div>
+</section>
+{% endblock %}
+

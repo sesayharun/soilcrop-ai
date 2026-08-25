@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}New prediction · SoilCrop AI{% endblock %}
+{% block content %}<section class="section container narrow"><div class="page-heading"><div><span class="eyebrow">New analysis</span><h1>Enter field measurements</h1><p>Use recent, reliable measurements. Every value is evaluated as part of one combined pattern.</p></div><span class="model-badge {{ 'ready' if model_ready else 'offline' }}">{{ 'Model ready' if model_ready else 'Training required' }}</span></div>
+<form method="post" class="panel prediction-form">{{ form.hidden_tag() }}<div class="form-grid">
+{% for field in [form.N, form.P, form.K, form.temperature, form.humidity, form.ph, form.rainfall] %}<div class="field">{{ field.label }}{{ field(step="any", placeholder="Enter value") }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+</div><div class="form-footer"><p>Results reflect patterns in the training dataset and do not guarantee field performance.</p>{{ form.submit(class="button") }}</div></form></section>{% endblock %}
+
