@@ -56,6 +56,12 @@ soilcrop-ai/
 ```
 
 ## Responsible use
+## Project Documentation
+
+The complete project document provides additional information about the system background, dataset, methodology, implementation, model evaluation and results.
+
+[Read the SoilCrop AI Project Documentation](docs/SoilCrop_AI_Project_Documentation.pdf)
+
 
 Model confidence reflects patterns in the training dataset, not a guarantee of crop performance. Validate recommendations using local soil tests, location-specific climate information and qualified agricultural guidance.
 
